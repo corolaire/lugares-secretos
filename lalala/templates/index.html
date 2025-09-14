@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lugares Secretos</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/x-icon" href="{% static 'img/descarga.jpg' %}">
+</head>
+<body>
+    <header>
+        <h1>Lugares Secretos</h1>
+        <img src="{% static 'img/descarga.jpg' %}" alt="Imagen Lugares Secretos" class="header-img">
+    </header>
+
+    <main>
+        <form id="lugarForm" method="POST">
+            {% csrf_token %}
+            <input type="text" id="nombreLugar" name="nombreLugar" placeholder="Nombre del lugar" required>
+            <button type="submit">Agregar</button>
+        </form>
+        <ul id="listaLugares"></ul>
+    </main>
+
+    <script>
+        const CSRF_TOKEN = '{{ csrf_token }}';
+    </script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+
+
+
